@@ -47,12 +47,60 @@ function readAllCursoRepository(){
                 }
             }
         )
-    }
+    });
+}
+function deleteCursoRepository(id) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            `DELETE FROM curso WHERE id_curso = ?`,
+            [id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({
+                        message: "Curso excluído com sucesso!"
+                    });
+                }
+            }
+        );
+    });
+}
 
+function updateCursoRepository(id, cursoAlterado){
+    return new Promise((resolve, reject) => {
+        const{
+            nome,
+            area,
+            nivel,
+            modalidade
+
+        } = cursoAlterado;
+
+       db.run(
+      `UPDATE curso
+       SET nome = ?,
+           area = ?,
+           nivel = ?,
+           modalidade = ?
+       WHERE id = ?`,
+      [nome, area, nivel, modalidade, id],
+      (error) => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve(cursoAlterado);
+        }
+      }
+    );
+  });
+}
 
 
 export default {
     createCursoRepository,
-    readAllCursoRepository
+    readAllCursoRepository,
+    updateCursoRepository,
+    deleteCursoRepository
 
-    }; 
+    }
